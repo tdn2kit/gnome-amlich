@@ -3,7 +3,7 @@
     "name": "Âm lịch",
     "description": "Hiển thị ngày Âm lịch ngay dưới mỗi ô ngày Dương lịch trong Calendar của GNOME Shell, tô đỏ các ngày lễ và cho phép khai báo ngày giỗ riêng.\n\nThuật toán chuyển đổi Âm lịch - Dương lịch cài đặt theo các công thức thiên văn công khai trong sách \"Astronomical Algorithms\" của Jean Meeus, lấy cảm hứng từ mã nguồn amlich.js phổ biến của Hồ Ngọc Đức (2006). Xem NOTICE.md để biết chi tiết bản quyền và giấy phép sử dụng.",
     "shell-version": ["45", "46", "47", "48", "49", "50"],
-    "url": "",
+    "url": "https://github.com/tdn2kit/gnome-amlich",
     "version-name": "0.2.1",
     "gettext-domain": "amlich",
     "settings-schema": "org.gnome.shell.extensions.amlich"
