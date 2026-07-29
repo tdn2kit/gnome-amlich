@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="amlich">
+    <schema id="org.gnome.shell.extensions.amlich" path="/org/gnome/shell/extensions/amlich/">
+        <key name="custom-events" type="as">
+            <default>[]</default>
+            <summary>Ngày giỗ tuỳ chỉnh</summary>
+            <description>
+                Danh sách ngày giỗ do người dùng khai báo, mỗi phần tử là một
+                chuỗi JSON dạng {"name":"...", "month":N, "day":N, "leap":bool}.
+            </description>
+        </key>
+    </schema>
+</schemalist>

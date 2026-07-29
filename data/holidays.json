@@ -1,0 +1,24 @@
+{
+    "solar": [
+        {"month": 1, "day": 1, "name": "Tết Dương lịch"},
+        {"month": 2, "day": 14, "name": "Lễ Tình nhân"},
+        {"month": 3, "day": 8, "name": "Quốc tế Phụ nữ"},
+        {"month": 4, "day": 30, "name": "Ngày Giải phóng miền Nam"},
+        {"month": 5, "day": 1, "name": "Quốc tế Lao động"},
+        {"month": 6, "day": 1, "name": "Quốc tế Thiếu nhi"},
+        {"month": 9, "day": 2, "name": "Quốc khánh"},
+        {"month": 10, "day": 20, "name": "Ngày Phụ nữ Việt Nam"},
+        {"month": 11, "day": 20, "name": "Ngày Nhà giáo Việt Nam"},
+        {"month": 12, "day": 24, "name": "Lễ Giáng sinh"}
+    ],
+    "lunar": [
+        {"month": 1, "day": 1, "name": "Tết Nguyên Đán"},
+        {"month": 1, "day": 15, "name": "Tết Nguyên Tiêu"},
+        {"month": 3, "day": 3, "name": "Tết Hàn Thực"},
+        {"month": 3, "day": 10, "name": "Giỗ Tổ Hùng Vương"},
+        {"month": 5, "day": 5, "name": "Tết Đoan Ngọ"},
+        {"month": 7, "day": 15, "name": "Lễ Vu Lan"},
+        {"month": 8, "day": 15, "name": "Tết Trung Thu"},
+        {"month": 12, "day": 23, "name": "Ông Táo chầu trời"}
+    ]
+}
