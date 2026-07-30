@@ -5,9 +5,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: amlich\n"
+"Project-Id-Version: amlich 0.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/tdn2kit/gnome-amlich/issues\n"
-"POT-Creation-Date: 2026-07-30 00:00+0700\n"
+"POT-Creation-Date: 2026-07-30 17:40+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,9 +61,11 @@ msgid "No anniversaries yet"
 msgstr ""
 
 #: prefs.js:77
+#, javascript-format
 msgid "Lunar %d/%d (leap)"
 msgstr ""
 
 #: prefs.js:78
+#, javascript-format
 msgid "Lunar %d/%d"
 msgstr ""
