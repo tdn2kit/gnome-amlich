@@ -61,15 +61,26 @@ cp -r extension.js prefs.js metadata.json stylesheet.css lib data schemas \
     ~/.local/share/gnome-shell/extensions/amlich@duynguyen.dev/
 ```
 
-Bật extension:
+**Quan trọng**: GNOME Shell chỉ quét thư mục extensions **một lần khi khởi
+động phiên làm việc**, nên dù đã copy file vào đúng chỗ, chạy ngay
+`gnome-extensions enable` thường sẽ báo lỗi `does not exist`. Cần khởi động
+lại Shell (hoặc đăng nhập lại) trước:
 
-- **X11**: nhấn `Alt+F2`, gõ `r` rồi Enter để khởi động lại GNOME Shell, sau
-  đó bật bằng:
+- **X11**: chạy lệnh sau để khởi động lại Shell tại chỗ (không mất phiên
+  làm việc, các cửa sổ đang mở vẫn giữ nguyên):
   ```bash
-  gnome-extensions enable amlich@duynguyen.dev
+  killall -SIGQUIT gnome-shell
   ```
-- **Wayland**: đăng xuất rồi đăng nhập lại (Wayland không hỗ trợ khởi động
-  lại Shell tại chỗ), sau đó chạy lệnh `gnome-extensions enable` như trên.
+  (Cách cũ `Alt+F2` → gõ `r` → Enter cũng tương đương nhưng đã bị bỏ ở một
+  số phiên bản GNOME gần đây.)
+- **Wayland**: không thể khởi động lại Shell tại chỗ — phải đăng xuất rồi
+  đăng nhập lại.
+
+Sau khi Shell đã khởi động lại / đăng nhập lại, bật extension bằng:
+
+```bash
+gnome-extensions enable amlich@duynguyen.dev
+```
 
 Có thể quản lý/tắt/bật extension bằng ứng dụng **Extensions** (hoặc
 **Extension Manager**) có sẵn trên GNOME, hoặc qua
@@ -98,6 +109,13 @@ rồi tắt/bật lại extension:
 gnome-extensions disable amlich@duynguyen.dev
 gnome-extensions enable amlich@duynguyen.dev
 ```
+
+## Xử lý sự cố
+
+**`Extension "amlich@duynguyen.dev" does not exist` khi chạy
+`gnome-extensions enable`**: đây là do chưa khởi động lại GNOME Shell /
+đăng nhập lại sau khi copy file — xem bước "Quan trọng" ở phần cài đặt thủ
+công phía trên.
 
 ## Cấu hình ngày giỗ tuỳ chỉnh
 
