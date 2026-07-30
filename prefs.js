@@ -1,7 +1,7 @@
 import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
 
-import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import {getCustomEvents, setCustomEvents} from './lib/customEvents.js';
 
@@ -10,44 +10,44 @@ export default class AmlichPreferences extends ExtensionPreferences {
         const settings = this.getSettings();
 
         const page = new Adw.PreferencesPage({
-            title: 'Ngày giỗ',
+            title: _('Anniversaries'),
             icon_name: 'x-office-calendar-symbolic',
         });
         window.add(page);
 
         const listGroup = new Adw.PreferencesGroup({
-            title: 'Ngày giỗ đã lưu',
-            description: 'Được tô đỏ trên lịch, lặp lại hằng năm theo ngày Âm lịch.',
+            title: _('Saved anniversaries'),
+            description: _('Highlighted on the calendar, recurring yearly by lunar date.'),
         });
         page.add(listGroup);
 
-        const addGroup = new Adw.PreferencesGroup({title: 'Thêm ngày giỗ mới'});
+        const addGroup = new Adw.PreferencesGroup({title: _('Add a new anniversary')});
         page.add(addGroup);
 
-        const nameRow = new Adw.EntryRow({title: 'Tên (ví dụ: Giỗ Ông Nội)'});
+        const nameRow = new Adw.EntryRow({title: _('Name (e.g. Grandfather’s Death Anniversary)')});
         addGroup.add(nameRow);
 
         const monthRow = new Adw.SpinRow({
-            title: 'Tháng Âm lịch',
+            title: _('Lunar month'),
             adjustment: new Gtk.Adjustment({lower: 1, upper: 12, step_increment: 1, value: 1}),
         });
         addGroup.add(monthRow);
 
         const dayRow = new Adw.SpinRow({
-            title: 'Ngày Âm lịch',
+            title: _('Lunar day'),
             adjustment: new Gtk.Adjustment({lower: 1, upper: 30, step_increment: 1, value: 1}),
         });
         addGroup.add(dayRow);
 
         const leapRow = new Adw.SwitchRow({
-            title: 'Tháng nhuận',
-            subtitle: 'Bật nếu ngày giỗ rơi vào một tháng nhuận',
+            title: _('Leap month'),
+            subtitle: _('Enable if the anniversary falls in a leap month'),
         });
         addGroup.add(leapRow);
 
         const addButtonRow = new Adw.ActionRow();
         const addButton = new Gtk.Button({
-            label: 'Thêm ngày giỗ',
+            label: _('Add anniversary'),
             css_classes: ['suggested-action'],
             valign: Gtk.Align.CENTER,
         });
@@ -64,7 +64,7 @@ export default class AmlichPreferences extends ExtensionPreferences {
             const events = getCustomEvents(settings);
 
             if (events.length === 0) {
-                const emptyRow = new Adw.ActionRow({title: 'Chưa có ngày giỗ nào'});
+                const emptyRow = new Adw.ActionRow({title: _('No anniversaries yet')});
                 listGroup.add(emptyRow);
                 listRows.push(emptyRow);
                 return;
@@ -73,7 +73,9 @@ export default class AmlichPreferences extends ExtensionPreferences {
             events.forEach((ev, index) => {
                 const row = new Adw.ActionRow({
                     title: ev.name,
-                    subtitle: `Ngày ${ev.day}/${ev.month} Âm lịch${ev.leap ? ' (nhuận)' : ''}`,
+                    subtitle: ev.leap
+                        ? _('Lunar %d/%d (leap)').format(ev.day, ev.month)
+                        : _('Lunar %d/%d').format(ev.day, ev.month),
                 });
 
                 const deleteButton = new Gtk.Button({

@@ -89,10 +89,17 @@ GNOME Shell integration cho trình duyệt.
 
 ### Cách 3: Đóng gói bằng `gnome-extensions pack`
 
+Cần cài gói `gettext` (cung cấp `msgfmt`) để biên dịch bản dịch trong `po/`:
+
+```bash
+sudo apt install gettext   # hoặc trình quản lý gói tương ứng
+```
+
 ```bash
 gnome-extensions pack . \
     --extra-source=lib --extra-source=data \
     --extra-source=LICENSE --extra-source=NOTICE.md \
+    --podir=po \
     -o /tmp -f
 gnome-extensions install /tmp/amlich@duynguyen.dev.shell-extension.zip
 ```
@@ -122,6 +129,21 @@ công phía trên.
 Mở trang cài đặt của extension (qua ứng dụng Extensions, hoặc
 `gnome-extensions prefs amlich@duynguyen.dev`) để thêm/xoá ngày giỗ theo
 Âm lịch.
+
+## Dịch thuật
+
+Giao diện trang cài đặt (Preferences) dùng gettext, chuỗi gốc bằng tiếng
+Anh, bản dịch tiếng Việt có sẵn tại [po/vi.po](po/vi.po). Xem thêm
+[Extension Guide: Translations](https://gjs.guide/extensions/development/translations.html).
+
+Để thêm ngôn ngữ mới, sao chép `po/amlich.pot` thành `po/<mã ngôn ngữ>.po`
+rồi dịch các chuỗi `msgstr`. Để cập nhật `po/amlich.pot` sau khi sửa chuỗi
+trong `prefs.js` (cần gói `gettext`):
+
+```bash
+xgettext --from-code=UTF-8 --add-comments --keyword=_ --keyword=_,gettext \
+    --output=po/amlich.pot prefs.js
+```
 
 ## Báo lỗi / đóng góp
 

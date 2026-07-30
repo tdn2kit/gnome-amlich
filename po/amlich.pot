@@ -1,0 +1,69 @@
+# Âm lịch extension translation template.
+# Copyright (C) 2026 Duy Nguyen
+# This file is distributed under the same license as the amlich package.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: amlich\n"
+"Report-Msgid-Bugs-To: https://github.com/tdn2kit/gnome-amlich/issues\n"
+"POT-Creation-Date: 2026-07-30 00:00+0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: prefs.js:13
+msgid "Anniversaries"
+msgstr ""
+
+#: prefs.js:19
+msgid "Saved anniversaries"
+msgstr ""
+
+#: prefs.js:20
+msgid "Highlighted on the calendar, recurring yearly by lunar date."
+msgstr ""
+
+#: prefs.js:24
+msgid "Add a new anniversary"
+msgstr ""
+
+#: prefs.js:27
+msgid "Name (e.g. Grandfather’s Death Anniversary)"
+msgstr ""
+
+#: prefs.js:31
+msgid "Lunar month"
+msgstr ""
+
+#: prefs.js:37
+msgid "Lunar day"
+msgstr ""
+
+#: prefs.js:43
+msgid "Leap month"
+msgstr ""
+
+#: prefs.js:44
+msgid "Enable if the anniversary falls in a leap month"
+msgstr ""
+
+#: prefs.js:50
+msgid "Add anniversary"
+msgstr ""
+
+#: prefs.js:67
+msgid "No anniversaries yet"
+msgstr ""
+
+#: prefs.js:77
+msgid "Lunar %d/%d (leap)"
+msgstr ""
+
+#: prefs.js:78
+msgid "Lunar %d/%d"
+msgstr ""

@@ -30,16 +30,16 @@ export default class AmlichExtension extends Extension {
         if (eventsSection)
             this._originalReloadEvents = patchEventsSection(eventsSection, context);
 
-        this._settingsChangedId = this._settings.connect('changed::custom-events', () => {
+        this._settings.connectObject('changed::custom-events', () => {
             this._forceRebuild();
-        });
+        }, this);
 
         loadHolidays(this.path, this._cancellable).then(holidays => {
             context.holidays = holidays;
             this._forceRebuild();
         }).catch(e => {
             if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
-                logError(e, 'amlich: lỗi tải data/holidays.json');
+                logError(e, 'amlich: failed to load data/holidays.json');
         });
 
         this._forceRebuild();
@@ -62,10 +62,8 @@ export default class AmlichExtension extends Extension {
             this._originalReloadEvents = null;
         }
 
-        if (this._settingsChangedId) {
-            this._settings.disconnect(this._settingsChangedId);
-            this._settingsChangedId = null;
-        }
+        if (this._settings)
+            this._settings.disconnectObject(this);
 
         this._forceRebuild();
 
