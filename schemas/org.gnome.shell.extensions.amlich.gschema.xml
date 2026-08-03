@@ -6,7 +6,21 @@
             <summary>Custom anniversaries</summary>
             <description>
                 User-defined anniversaries, each entry a JSON string of the
-                form {"name":"...", "month":N, "day":N, "leap":bool}.
+                form {"name":"...", "month":N, "day":N, "leap":bool,
+                "sinceYear":N|null}. sinceYear is the lunar year of passing;
+                the anniversary is only shown from the following lunar year
+                onward. null/0 means always show.
+            </description>
+        </key>
+        <key name="fetch-holiday-updates" type="b">
+            <default>true</default>
+            <summary>Fetch holiday schedule updates</summary>
+            <description>
+                Whether to fetch the multi-day public holiday schedule from
+                the project's GitHub repository once a day, so bridge-day
+                changes don't require a new extension release. When
+                disabled, only the schedule bundled with the extension is
+                used.
             </description>
         </key>
     </schema>

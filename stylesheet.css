@@ -38,6 +38,50 @@
     font-size: 0.9em;
 }
 
+.amlich-info-header {
+    spacing: 6px;
+}
+
+.amlich-quickadd-button {
+    border-radius: 999px;
+    padding: 2px;
+}
+
+.amlich-quickadd-button:hover {
+    background-color: rgba(128, 128, 128, 0.25);
+}
+
+.amlich-quickadd-icon {
+    icon-size: 16px;
+}
+
+.amlich-quickadd-dialog {
+    spacing: 12px;
+}
+
+.amlich-quickadd-content {
+    spacing: 10px;
+    min-width: 320px;
+}
+
+.amlich-quickadd-daterow {
+    spacing: 8px;
+}
+
+.amlich-quickadd-num {
+    width: 4em;
+}
+
+.amlich-quickadd-leap {
+    border-radius: 4px;
+    padding: 4px 8px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+.amlich-quickadd-leap:checked {
+    background-color: rgba(53, 132, 228, 0.4);
+}
+
 .amlich-tooltip {
     background-color: rgba(20, 20, 20, 0.9);
     color: #ffffff;

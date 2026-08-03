@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: amlich\n"
 "Report-Msgid-Bugs-To: https://github.com/tdn2kit/gnome-amlich/issues\n"
-"POT-Creation-Date: 2026-07-30 17:40+0700\n"
+"POT-Creation-Date: 2026-08-03 12:44+0700\n"
 "PO-Revision-Date: 2026-07-30 00:00+0700\n"
 "Last-Translator: Duy Nguyen\n"
 "Language-Team: Vietnamese\n"
@@ -16,56 +16,108 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: prefs.js:13
+#: prefs.js:14
 msgid "Anniversaries"
 msgstr "Ngày giỗ"
 
-#: prefs.js:19
+#: prefs.js:20
 msgid "Saved anniversaries"
 msgstr "Ngày giỗ đã lưu"
 
-#: prefs.js:20
+#: prefs.js:21
 msgid "Highlighted on the calendar, recurring yearly by lunar date."
 msgstr "Được tô đỏ trên lịch, lặp lại hằng năm theo ngày Âm lịch."
 
-#: prefs.js:24
+#: prefs.js:25
 msgid "Add a new anniversary"
 msgstr "Thêm ngày giỗ mới"
 
-#: prefs.js:27
-msgid "Name (e.g. Grandfather’s Death Anniversary)"
-msgstr "Tên (ví dụ: Giỗ Ông Nội)"
+#: prefs.js:28 lib/quickAddDialog.js:25
+msgid "Name (e.g. In Memory of a Loved One)"
+msgstr "Tên (ví dụ: Giỗ người thân)"
 
-#: prefs.js:31
+#: prefs.js:32 lib/quickAddDialog.js:32
 msgid "Lunar month"
 msgstr "Tháng Âm lịch"
 
-#: prefs.js:37
+#: prefs.js:38 lib/quickAddDialog.js:39
 msgid "Lunar day"
 msgstr "Ngày Âm lịch"
 
-#: prefs.js:43
+#: prefs.js:44
 msgid "Leap month"
 msgstr "Tháng nhuận"
 
-#: prefs.js:44
+#: prefs.js:45
 msgid "Enable if the anniversary falls in a leap month"
 msgstr "Bật nếu ngày giỗ rơi vào một tháng nhuận"
 
 #: prefs.js:50
+msgid "Year of passing (lunar year)"
+msgstr "Năm mất (Âm lịch)"
+
+#: prefs.js:51
+msgid ""
+"Optional — leave at 0 to show every year. The anniversary only starts "
+"appearing the following lunar year."
+msgstr ""
+"Không bắt buộc — để 0 nếu muốn hiện mỗi năm. Ngày giỗ chỉ bắt đầu hiện từ "
+"năm Âm lịch kế tiếp."
+
+#: prefs.js:58 lib/calendarPatch.js:116 lib/quickAddDialog.js:74
 msgid "Add anniversary"
 msgstr "Thêm ngày giỗ"
 
-#: prefs.js:67
+#: prefs.js:75
 msgid "No anniversaries yet"
 msgstr "Chưa có ngày giỗ nào"
 
-#: prefs.js:77
+#: prefs.js:83
 #, javascript-format
 msgid "Lunar %d/%d (leap)"
 msgstr "Ngày %d/%d Âm lịch (nhuận)"
 
-#: prefs.js:78
+#: prefs.js:84
 #, javascript-format
 msgid "Lunar %d/%d"
 msgstr "Ngày %d/%d Âm lịch"
+
+#: prefs.js:86
+#, javascript-format
+msgid "%s, from lunar year %d onward"
+msgstr "%s, từ năm Âm lịch %d trở đi"
+
+#: prefs.js:135
+msgid "Holiday schedule updates"
+msgstr "Cập nhật lịch nghỉ lễ"
+
+#: prefs.js:139
+msgid "Fetch updated holiday schedule"
+msgstr "Tự động cập nhật lịch nghỉ lễ"
+
+#: prefs.js:140
+msgid ""
+"Downloads the multi-day public holiday schedule from the project’s GitHub "
+"repository once a day, so bridge-day changes don’t require a new extension "
+"release. When off, only the schedule bundled with the extension is used."
+msgstr ""
+"Tải lịch nghỉ lễ nhiều ngày (kể cả ngày nghỉ hoán đổi) từ GitHub repo của "
+"dự án, mỗi ngày một lần, để không cần chờ bản cập nhật extension mới khi "
+"lịch nghỉ thay đổi. Khi tắt, chỉ dùng lịch nghỉ đóng gói sẵn trong "
+"extension."
+
+#: lib/quickAddDialog.js:59
+msgid "Year of passing (lunar, optional)"
+msgstr "Năm mất (Âm lịch, không bắt buộc)"
+
+#: lib/quickAddDialog.js:73
+msgid "Cancel"
+msgstr "Huỷ"
+
+#: lib/quickAddDialog.js:80
+msgid "Leap month: Yes"
+msgstr "Tháng nhuận: Có"
+
+#: lib/quickAddDialog.js:81
+msgid "Leap month: No"
+msgstr "Tháng nhuận: Không"

@@ -9,6 +9,7 @@ import {
     patchEventsSection, unpatchEventsSection,
 } from './lib/calendarPatch.js';
 import {loadHolidays} from './lib/holidays.js';
+import {loadHolidayPeriods} from './lib/holidayPeriods.js';
 import {HolidayTooltip} from './lib/tooltip.js';
 
 export default class AmlichExtension extends Extension {
@@ -19,6 +20,7 @@ export default class AmlichExtension extends Extension {
 
         const context = {
             holidays: {solar: new Map(), lunar: new Map()},
+            holidayPeriods: [],
             settings: this._settings,
             tooltip: this._tooltip,
         };
@@ -30,9 +32,10 @@ export default class AmlichExtension extends Extension {
         if (eventsSection)
             this._originalReloadEvents = patchEventsSection(eventsSection, context);
 
-        this._settings.connectObject('changed::custom-events', () => {
-            this._forceRebuild();
-        }, this);
+        this._settings.connectObject(
+            'changed::custom-events', () => this._forceRebuild(),
+            'changed::fetch-holiday-updates', () => this._loadHolidayPeriods(),
+            this);
 
         loadHolidays(this.path, this._cancellable).then(holidays => {
             context.holidays = holidays;
@@ -41,6 +44,8 @@ export default class AmlichExtension extends Extension {
             if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
                 logError(e, 'amlich: failed to load data/holidays.json');
         });
+
+        this._loadHolidayPeriods();
 
         this._forceRebuild();
     }
@@ -74,6 +79,17 @@ export default class AmlichExtension extends Extension {
 
         this._settings = null;
         this._context = null;
+    }
+
+    _loadHolidayPeriods() {
+        const allowNetwork = this._settings.get_boolean('fetch-holiday-updates');
+        loadHolidayPeriods(this.path, {cancellable: this._cancellable, allowNetwork}).then(periods => {
+            this._context.holidayPeriods = periods;
+            this._forceRebuild();
+        }).catch(e => {
+            if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
+                logError(e, 'amlich: failed to load holiday periods');
+        });
     }
 
     _forceRebuild() {

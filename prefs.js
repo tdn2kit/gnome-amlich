@@ -1,4 +1,5 @@
 import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -24,7 +25,7 @@ export default class AmlichPreferences extends ExtensionPreferences {
         const addGroup = new Adw.PreferencesGroup({title: _('Add a new anniversary')});
         page.add(addGroup);
 
-        const nameRow = new Adw.EntryRow({title: _('Name (e.g. Grandfather’s Death Anniversary)')});
+        const nameRow = new Adw.EntryRow({title: _('Name (e.g. In Memory of a Loved One)')});
         addGroup.add(nameRow);
 
         const monthRow = new Adw.SpinRow({
@@ -44,6 +45,13 @@ export default class AmlichPreferences extends ExtensionPreferences {
             subtitle: _('Enable if the anniversary falls in a leap month'),
         });
         addGroup.add(leapRow);
+
+        const sinceYearRow = new Adw.SpinRow({
+            title: _('Year of passing (lunar year)'),
+            subtitle: _('Optional — leave at 0 to show every year. The anniversary only starts appearing the following lunar year.'),
+            adjustment: new Gtk.Adjustment({lower: 0, upper: 9999, step_increment: 1, value: 0}),
+        });
+        addGroup.add(sinceYearRow);
 
         const addButtonRow = new Adw.ActionRow();
         const addButton = new Gtk.Button({
@@ -71,12 +79,14 @@ export default class AmlichPreferences extends ExtensionPreferences {
             }
 
             events.forEach((ev, index) => {
-                const row = new Adw.ActionRow({
-                    title: ev.name,
-                    subtitle: ev.leap
-                        ? _('Lunar %d/%d (leap)').format(ev.day, ev.month)
-                        : _('Lunar %d/%d').format(ev.day, ev.month),
-                });
+                const dateText = ev.leap
+                    ? _('Lunar %d/%d (leap)').format(ev.day, ev.month)
+                    : _('Lunar %d/%d').format(ev.day, ev.month);
+                const subtitle = ev.sinceYear
+                    ? _('%s, from lunar year %d onward').format(dateText, ev.sinceYear)
+                    : dateText;
+
+                const row = new Adw.ActionRow({title: ev.name, subtitle});
 
                 const deleteButton = new Gtk.Button({
                     icon_name: 'user-trash-symbolic',
@@ -107,6 +117,7 @@ export default class AmlichPreferences extends ExtensionPreferences {
                 month: Math.round(monthRow.get_value()),
                 day: Math.round(dayRow.get_value()),
                 leap: leapRow.get_active(),
+                sinceYear: Math.round(sinceYearRow.get_value()) || null,
             });
             setCustomEvents(settings, events);
 
@@ -114,10 +125,21 @@ export default class AmlichPreferences extends ExtensionPreferences {
             monthRow.set_value(1);
             dayRow.set_value(1);
             leapRow.set_active(false);
+            sinceYearRow.set_value(0);
 
             refreshList();
         });
 
         refreshList();
+
+        const networkGroup = new Adw.PreferencesGroup({title: _('Holiday schedule updates')});
+        page.add(networkGroup);
+
+        const fetchRow = new Adw.SwitchRow({
+            title: _('Fetch updated holiday schedule'),
+            subtitle: _('Downloads the multi-day public holiday schedule from the project’s GitHub repository once a day, so bridge-day changes don’t require a new extension release. When off, only the schedule bundled with the extension is used.'),
+        });
+        settings.bind('fetch-holiday-updates', fetchRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        networkGroup.add(fetchRow);
     }
 }
